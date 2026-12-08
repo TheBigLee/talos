@@ -7,7 +7,7 @@ type: Opaque
 stringData:
     webui-secret-key: ENC[AES256_GCM,data:XRUfo0Tc6Xf8xHF6LYq959ie7PDx+msgGVqEWxjtbEkzDWVW/AZelP3aEl3Q5nB/dDmp3y1TAMP4xWc5Twb+Bw==,iv:ECnQXh6P+8jb8JWiVbAKRK19aH21hZkgjH46e2TIMR0=,tag:IAZolQcKRy5EpJzIVdE+Eg==,type:str]
     database-url: ENC[AES256_GCM,data:JOka+jSXN/SnYf+/uNErWcFD5vVmhS8Ez/lQnHuMV8hfWwuk1PUvtVgxW1n9SMvRc0ztyEgJeeSpV85XIuEyhkMiFxohWsu/vfsvbohTD5CpyAAG62YXoi6uQTDOg4g0oflM1zqCt/UyHt7rY/J0,iv:fBMoOd9pbKZnVak8Qp5FUx0pZLTNuLcCW28Of7McPCU=,tag:9K2u4l+vOF51Eb+Z4MocpQ==,type:str]
-    oauth-client-id: ENC[AES256_GCM,data:Bu3S0+e7VRROLoeVGPDboiS1,iv:4qrH0MIfWlLBSctnRtPm/X623klV7De5VNSVnj7++Js=,tag:jE6d+j1cq2l5qUaxn6Wm2w==,type:int]
+    oauth-client-id: ENC[AES256_GCM,data:wCVfRZ4tNKymaaFbTl9QytzK,iv:WC3oQ6JkbUh5R33vjWdvskk6Jm1bdNaVZfekiZ1WK78=,tag:B4eKYrUD2IRRyGnbwhMnZg==,type:str]
 sops:
     age:
         - enc: |
@@ -38,6 +38,6 @@ sops:
             -----END AGE ENCRYPTED FILE-----
           recipient: age18uhtqch7u93g56mqehhtp3nxvhhf0mq9tpqqdlvqu28hluxy5d4s4jampd
     encrypted_regex: (^data|stringData)$
-    lastmodified: "2026-12-08T07:25:52Z"
-    mac: ENC[AES256_GCM,data:GBegvjYbre7irCeB6LaL0Nl9mH13cqeX8ooutal+R4NjIo9o8wHPno1ZpYnr24AAvXPW071lHvwumEZWOsBw5mTv93rjTG8vn7ZAV8qRu/mkSL7rBDLKw+nqcsX8dYR97Rkauu62RQ2REY//0GkPxsWFx/g18L5mR2fm/poZgbs=,iv:ycVa5DwYbDo8uBfjUlw8JPIyZCZkZ09ue6t67833MS8=,tag:DsOKLn/srQSqbdRt6jkYFQ==,type:str]
+    lastmodified: "2026-12-08T07:50:27Z"
+    mac: ENC[AES256_GCM,data:Y1PwCo0WdPtFF35PDJObl5q2bPxdg/npQF1YlwTIXvnOlCqQdfGhxQEZLQ7GGZMvs6hgjJS2dDavFJOc1BX516GhYntTaYVvXyM0SxKg3fcrNmz1kvc8D1BrGiX/15xNaxa+ccgCqK2vQPWHz4V+CV2qY3jLU+1EHQ81lWgZUXU=,iv:WH37uwXCwk8FcWIk68qF0Ejo1by20Wz7Ox7e0vDWsxg=,tag:mprKoHCOSf7YFKHocLm9Cg==,type:str]
     version: 3.13.3
