@@ -1,0 +1,127 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: open-webui
+  namespace: open-webui
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: open-webui
+  template:
+    metadata:
+      labels:
+        app: open-webui
+    spec:
+      containers:
+        - name: open-webui
+          image: ghcr.io/open-webui/open-webui:v0.13.5
+          ports:
+            - name: http
+              containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 768Mi
+            limits:
+              memory: 2Gi
+          # Most of these are "PersistentConfig" settings: they only seed the
+          # config stored in the DB on first start. Later changes are made in
+          # the admin UI (or by setting ENABLE_PERSISTENT_CONFIG=false).
+          env:
+            - name: WEBUI_URL
+              value: https://ai.bigli.io
+            - name: CORS_ALLOW_ORIGIN
+              value: https://ai.bigli.io
+            - name: WEBUI_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: open-webui
+                  key: webui-secret-key
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: open-webui
+                  key: database-url
+            # Ollama on thor (thor.vpn.bigli.io), reached over the tailnet.
+            # Addressed by IP because pods cannot resolve headscale MagicDNS
+            # names; the nodes' tailscale interface routes 100.64.0.0/10.
+            - name: OLLAMA_BASE_URL
+              value: http://100.64.0.4:11434
+            - name: ENABLE_OPENAI_API
+              value: "false"
+            # Embed with Ollama instead of the bundled sentence-transformers
+            # model, which would be downloaded and run on the (small) nodes.
+            - name: RAG_EMBEDDING_ENGINE
+              value: ollama
+            - name: RAG_OLLAMA_BASE_URL
+              value: http://100.64.0.4:11434
+            - name: RAG_EMBEDDING_MODEL
+              value: nomic-embed-text
+            # SSO via Zitadel. The first user to sign in becomes admin; later
+            # users land in the "pending" role until approved.
+            - name: ENABLE_OAUTH_SIGNUP
+              value: "true"
+            - name: OAUTH_MERGE_ACCOUNTS_BY_EMAIL
+              value: "true"
+            - name: ENABLE_LOGIN_FORM
+              value: "false"
+            - name: OAUTH_PROVIDER_NAME
+              value: Zitadel
+            - name: OPENID_PROVIDER_URL
+              value: https://idp.bigli.io/.well-known/openid-configuration
+            - name: OPENID_REDIRECT_URI
+              value: https://ai.bigli.io/oauth/oidc/callback
+            - name: OAUTH_SCOPES
+              value: openid email profile
+            - name: OAUTH_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: open-webui
+                  key: oauth-client-id
+            # PKCE public client (Zitadel auth method "PKCE"): no client
+            # secret, the code is bound to a S256 challenge instead.
+            - name: OAUTH_CODE_CHALLENGE_METHOD
+              value: S256
+            - name: OAUTH_TOKEN_ENDPOINT_AUTH_METHOD
+              value: none
+            - name: ENABLE_VERSION_UPDATE_CHECK
+              value: "false"
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            failureThreshold: 30
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+          volumeMounts:
+            - name: data
+              mountPath: /app/backend/data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: open-webui-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: open-webui
+  namespace: open-webui
+spec:
+  selector:
+    app: open-webui
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

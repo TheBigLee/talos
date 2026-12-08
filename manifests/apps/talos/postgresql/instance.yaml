@@ -53,6 +53,13 @@ spec:
         inherit: true
         passwordSecret:
           name: zitadel-db-secret
+      - name: openwebui
+        ensure: present
+        login: true
+        connectionLimit: -1
+        inherit: true
+        passwordSecret:
+          name: openwebui-db-secret
 
   plugins:
     - enabled: true
@@ -152,3 +159,13 @@ spec:
   method: plugin
   pluginConfiguration:
     name: barman-cloud.cloudnative-pg.io
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: openwebui
+spec:
+  cluster:
+    name: shared-psql
+  name: openwebui
+  owner: openwebui
