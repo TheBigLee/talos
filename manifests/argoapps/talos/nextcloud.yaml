@@ -116,7 +116,7 @@ spec:
 
           persistence:
             enabled: true
-            size: 100Gi
+            size: 120Gi
           startupProbe:
             enabled: true
           metrics:
