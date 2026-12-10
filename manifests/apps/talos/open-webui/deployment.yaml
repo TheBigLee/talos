@@ -50,8 +50,11 @@ spec:
             # names; the nodes' tailscale interface routes 100.64.0.0/10.
             - name: OLLAMA_BASE_URL
               value: http://100.64.0.4:11434
+            # OpenAI-compatible connections (OpenCode Zen,
+            # https://opencode.ai/zen/v1) are configured in the admin UI and
+            # stored in the DB, API key included.
             - name: ENABLE_OPENAI_API
-              value: "false"
+              value: "true"
             # Embed with Ollama instead of the bundled sentence-transformers
             # model, which would be downloaded and run on the (small) nodes.
             - name: RAG_EMBEDDING_ENGINE
